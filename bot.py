@@ -5,7 +5,7 @@ import os
 from datetime import datetime
 
 # --- 1. LOAD MEMORY ---
-# If state.json exists, read it. If not, create default memory.
+# If state.json exists, read it. If not,  create default memory.
 if os.path.exists('state.json'):
     with open('state.json', 'r') as f:
         state = json.load(f)
