@@ -1,32 +1,7 @@
-name: Run Trading Bot
-
-on:
-  schedule:
-    - cron: '0 * * * *'
-  workflow_dispatch:
-
-jobs:
-  trade:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.10'
-
-      - name: Install dependencies
-        run: pip install ccxt pandas
-
-      - name: Run the bot
-        run: python bot.py
-
-      - name: Save state back to repository
-        run: |
-          git config --global user.name 'github-actions[bot]'
-          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add state.json
-          git commit -m "Update trading state" || echo "No changes to commit"
-          git push
+{
+  "cash_balance": 100.0,
+  "coin_balance": 0.0,
+  "in_position": false,
+  "entry_price": 0.0,
+  "last_closed_candle_ts": null
+}
